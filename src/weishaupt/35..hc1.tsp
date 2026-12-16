@@ -1,33 +1,36 @@
+/*
+ * Heating circuit 1 (HC1) controller
+ * Master: 0x30
+ * Slave: 0x35
+*/
+
 import "@ebusd/ebus-typespec";
 import "../_templates.tsp";
-using Ebus;
-using Ebus.Num;
-using Ebus.Str;
+import "./_templates.tsp";
+import "./hc.processvalues_inc.tsp";
+import "./hc.user_inc.tsp";
+import "./hc.userholiday_inc.tsp";
+import "./hc.expert_inc.tsp";
+import "./hc.timer_inc.tsp";
+import "./hwc.processvalues_inc.tsp";
+import "./hwc.user_inc.tsp";
+import "./hwc.expert_inc.tsp";
+import "./hwc.timer_inc.tsp";
+import "./hwc.timercc_inc.tsp";
 
-/**
- * https://web.archive.org/web/20240418114915/https://ebus-wiki.org/doku.php/ebus/service50kromschroeder
- * 
- * QQZZPBSBNND1D2D3D4D5D6D7
- * 30505014071300361a130064
- */
+namespace Weishaupt;
 
-/** Process values of the heating controller unit. */
-namespace weishaupt {
-  /** Data … */
-  @zz(0x50)
-  @id(0x50, 0x14)
-  model InfoHC1 {
-    // Status
-    status: HEX;
-    ign: IGN;
-
-    /** Mixer setpoint temperature */
-    hctempdesired: temp2;
-
-    /** Room temperature */
-    roomtemp: temp2;
-
-    /** Hot water setpoint temperature */
-    hwctempdesired: temp1;
+namespace hc1 {
+  union _includes {
+    HcProcessValues_inc,
+    HcUser_inc,
+    HcUserHoliday_inc,
+    HcExpert_inc,
+    HcTimer_inc,
+    HwcProcessValues_inc,
+    HwcUser_inc,
+    HwcExpert_inc,
+    HwcTimer_inc,
+    HwcTimercc_inc,
   }
 }
