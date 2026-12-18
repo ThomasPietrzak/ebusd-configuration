@@ -22,11 +22,11 @@ namespace HcExpert2_inc {
 
   /** Maximum pump speed (358) */
   @ext(0x2F, 0x01, 0x02)
-  model hc_max_pump_speed is RamRead<percent>;
+  model hc_max_pump_speed is RamRead<percent3>;
 
   /** Minimum pump speed (359) */
   @ext(0x30, 0x01, 0x02)
-  model hc_min_pump_speed is RamRead<percent>;
+  model hc_min_pump_speed is RamRead<percent3>;
 
   /** Domestic hot water operation (360) */
   @ext(0x37, 0x01, 0x02)

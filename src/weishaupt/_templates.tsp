@@ -7,12 +7,21 @@ using Ebus.Str;
 namespace Weishaupt;
 alias MF = 0x50; // For some reason, Weishaupt uses Ebus.Id.Values_manufacturers.Kromschröder telegrams
 
-@base(0x09, 0x02)
+@base(0x09, 0x00)
 model r_ram {}
 
 /** Generic WRSol RAM read response */
 @inherit(r_ram)
 model RamRead<T> {
+  value: T;
+}
+
+@base(0x09, 0x02)
+model r_eeprom {}
+
+/** Generic WRSol RAM read response */
+@inherit(r_eeprom)
+model EepromRead<T> {
   value: T;
 }
 
@@ -62,7 +71,12 @@ enum percent_values {
 
 @unit("%")
 @values(percent_values)
-scalar percent extends UIN;
+scalar percent3 extends UIN;
+
+@unit("%")
+@divisor(10)
+@maxValue(100.0)
+scalar percent10 extends UIN;
 
 /** Day 1 byte */
 enum day_values {

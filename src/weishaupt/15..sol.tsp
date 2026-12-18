@@ -44,4 +44,8 @@ namespace sol {
   /** WRSol product code */
   @ext(0x5E, 0xF4, 0x02)
   model sol_product_code is RamRead<UIN>;
+
+  /** Solar Pump */
+  @ext(0x3C, 0xF5, 0x02)
+  model sol_collector_pump_status is RamRead<percent10>;
 }
